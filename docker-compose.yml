@@ -1,0 +1,34 @@
+services:
+  spark-master:
+    image: apache/spark:3.5.10-python3
+    container_name: spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    ports:
+      - "8080:8080"
+      - "7077:7077"
+    volumes:
+      - ./data:/opt/spark/data
+
+  spark-worker:
+    image: apache/spark:3.5.10-python3
+    container_name: spark-worker
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    depends_on:
+      - spark-master
+    environment:
+      - SPARK_WORKER_CORES=2
+      - SPARK_WORKER_MEMORY=2G
+    volumes:
+      - ./data:/opt/spark/data
+
+  spark-client:
+    image: apache/spark:3.5.10-python3
+    container_name: spark-client
+    command: tail -f /dev/null
+    depends_on:
+      - spark-master
+    ports:
+      - "4040:4040"
+    volumes:
+      - ./data:/opt/spark/data
+      - ./src:/opt/spark/src

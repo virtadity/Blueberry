@@ -1,12 +1,14 @@
 [project]
 name = "blueberry"
-version = "0.1.0"
+version = "1.0.0"
 description = "Add your description here"
 authors = [
     { name = "virtadity", email = "virtadity@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "pyspark==3.5.10",
+]
 
 [project.scripts]
 blueberry = "blueberry:main"
